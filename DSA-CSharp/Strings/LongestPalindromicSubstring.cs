@@ -86,9 +86,30 @@ namespace DSA_CSharp.Strings
     {
         /// <summary>
         /// Returns the longest palindromic substring in s.
-        /// Dynamic programming approach: O(n²) time, O(n²) space.
+        /// Expand Around Centers approach: O(n²) time, O(1) space.
         /// </summary>
         public string LongestPalindrome(string s)
+        {
+            if (string.IsNullOrEmpty(s))
+                return "";
+
+            int longestStart = 0;
+            int longestLength = 1;
+
+            for (int center = 0; center < s.Length; center++)
+            {
+                Expand(s, center, center, ref longestStart, ref longestLength);
+                Expand(s, center, center + 1, ref longestStart, ref longestLength);
+            }
+
+            return s.Substring(longestStart, longestLength);
+        }
+
+        /// <summary>
+        /// Dynamic programming approach: O(n²) time, O(n²) space.
+        /// Kept as an alternative implementation to the center-expansion method.
+        /// </summary>
+        public string LongestPalindromeDP(string s)
         {
             if (string.IsNullOrEmpty(s))
                 return "";
@@ -99,13 +120,11 @@ namespace DSA_CSharp.Strings
             int longestStart = 0;
             int longestLength = 1;
 
-            // Single-character palindromes
             for (int i = 0; i < n; i++)
             {
                 dp[i, i] = true;
             }
 
-            // Two-character palindromes
             for (int i = 0; i < n - 1; i++)
             {
                 if (s[i] == s[i + 1])
@@ -116,7 +135,6 @@ namespace DSA_CSharp.Strings
                 }
             }
 
-            // Length >= 3
             for (int length = 3; length <= n; length++)
             {
                 for (int left = 0; left + length - 1 < n; left++)
@@ -137,6 +155,24 @@ namespace DSA_CSharp.Strings
             }
 
             return s.Substring(longestStart, longestLength);
+        }
+
+        private void Expand(string s, int left, int right,
+            ref int longestStart, ref int longestLength)
+        {
+            while (left >= 0 && right < s.Length && s[left] == s[right])
+            {
+                int currentLength = right - left + 1;
+
+                if (currentLength > longestLength)
+                {
+                    longestStart = left;
+                    longestLength = currentLength;
+                }
+
+                left--;
+                right++;
+            }
         }
 
         public static void Test()

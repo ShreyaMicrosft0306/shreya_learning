@@ -206,6 +206,9 @@ namespace DSA_CSharp.Design
 
                 selectedBin.Weight += item.Weight;
                 selectedBin.Size += item.Size;
+
+                // Remember which bin was chosen so the caller receives the
+                // required item-name to bin-id assignment.
                 assignment[item.Name] = selectedBin.Id;
             }
 
@@ -222,6 +225,10 @@ namespace DSA_CSharp.Design
                    bin.Size + item.Size <= sizeLimit;
         }
 
+        /// <summary>
+        /// Measures the larger share of either bin limit used by an item.
+        /// Sorting by this value places the most restrictive items first.
+        /// </summary>
         private static double CapacityIntensity(
             InventoryItem item,
             int weightLimit,

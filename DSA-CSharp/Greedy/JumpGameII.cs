@@ -98,6 +98,7 @@ public class JumpGameII
         int jumps = 0;
         int currentJumpEnd = 0;
         int farthestReach = 0;
+        
 
         for (int index = 0; index < nums.Length - 1; index++)
         {

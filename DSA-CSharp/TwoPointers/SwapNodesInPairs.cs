@@ -103,7 +103,7 @@ public class SwapNodesInPairs
             // Advance curr to the tail of the swapped pair
             curr = first;
         }
-
+               nbn
         return dummy.next;
     }
 

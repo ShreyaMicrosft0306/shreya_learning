@@ -6,7 +6,7 @@ PROBLEM: Minimum Shipping Capacity
 DESCRIPTION:
 You have several product types to ship. Each product type has a quantity
 and a weight per item. Every box has:
-- A capacity limit: maximum number of items
+- A capacity limit: maximum number of boxes
 - A weight limit: maximum total weight
 
 Each product type must be packed separately. Find the smallest item capacity

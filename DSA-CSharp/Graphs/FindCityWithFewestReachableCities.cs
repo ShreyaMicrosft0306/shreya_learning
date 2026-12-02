@@ -19,7 +19,7 @@ EXAMPLES:
 
 APPROACH:
 Use Floyd-Warshall to compute the shortest distance between every pair of
-cities. Initialize each pair with its shortest direct road, then consider
+cities as the same pair can have mulitple road distance. Initialize each pair with its shortest direct road, then consider
 each city as an intermediate stop and relax all routes through it.
 
 Afterward, count each city's other cities whose shortest distance is within
